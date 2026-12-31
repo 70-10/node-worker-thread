@@ -20,10 +20,7 @@
     "lint": "eslint --fix src test",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "prepare": "husky"
-  },
-  "dependencies": {
-    "eventemitter3": "5.0.1"
+    "prepare": "husky || exit 0"
   },
   "devDependencies": {
     "@eslint/js": "9.35.0",
@@ -36,7 +33,7 @@
     "vitest": "3.2.4"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   },
   "lint-staged": {
     "*.js": [
