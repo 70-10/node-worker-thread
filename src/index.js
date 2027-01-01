@@ -16,7 +16,6 @@ function createChannel(worker, count) {
   return new Channel(worker, count);
 }
 
-// bind された generator 関数も判定できるよう、toString のタグで調べる
 function isGeneratorFunction(fn) {
   const tag = Object.prototype.toString.call(fn);
   return (

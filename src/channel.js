@@ -25,7 +25,6 @@ class Channel extends EventEmitter {
     if (this.requests.length > 0) {
       this.executionCount++;
       const task = this.requests.shift();
-      // done のリスナーの例外で done を再度呼ばないよう、catch でつながない
       Promise.try(this.worker, task).then(
         (r) => this.done(null, r),
         (err) => this.done(err),

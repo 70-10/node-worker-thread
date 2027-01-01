@@ -16,7 +16,6 @@ async function* twiceAsyncGenerator(num) {
   yield twicePromise(num);
 }
 
-// 全ての args を処理し、stop が出るまでのイベントを集める
 function run(worker, count, argsList) {
   return new Promise((resolve) => {
     const ch = wt.createChannel(worker, count);
@@ -130,8 +129,6 @@ test("runs at most count workers at the same time", async () => {
   expect(done).toHaveLength(7);
 });
 
-// リスナーの例外は未処理の rejection になり、テストランナー自体を失敗させるため、
-// 別プロセスで実行する
 test.each(["ok", "ng"])("done listener throws: worker %s", async (kind) => {
   const script = `
     const wt = require("./src");
