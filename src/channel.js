@@ -1,7 +1,6 @@
 "use strict";
 
-const EventEmitter = require("eventemitter3");
-const request = require("./request");
+const EventEmitter = require("node:events");
 
 class Channel extends EventEmitter {
   constructor(workerFn, workerMax) {
@@ -26,10 +25,10 @@ class Channel extends EventEmitter {
     if (this.requests.length > 0) {
       this.executionCount++;
       const task = this.requests.shift();
-      request
-        .execute(this.worker, task)
-        .then((r) => this.done(null, r))
-        .catch(this.done);
+      Promise.try(this.worker, task).then(
+        (r) => this.done(null, r),
+        (err) => this.done(err),
+      );
     }
 
     if (this.executionCount <= 0) {
@@ -56,8 +55,11 @@ class Channel extends EventEmitter {
   }
 
   done(err, value) {
-    this.emit("done", err, value);
-    this.executionCount--;
+    try {
+      this.emit("done", err, value);
+    } finally {
+      this.executionCount--;
+    }
   }
 }
 

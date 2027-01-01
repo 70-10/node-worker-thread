@@ -10,7 +10,7 @@ $ npm install worker-thread
 ## Required
 
 - Node
-  - version >=4
+  - version >=24
 
 ## Sample
 
